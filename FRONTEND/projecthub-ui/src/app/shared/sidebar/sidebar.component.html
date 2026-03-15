@@ -1,0 +1,77 @@
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-left">
+      <div class="logo-orb-sm"></div>
+      <h2>ProjectHub</h2>
+    </div>
+    
+    <div class="notification-trigger">
+      <button class="btn-bell" (click)="toggleNotifications()" [class.has-unread]="(unreadCount$ | async)! > 0">
+        🔔
+        <span class="unread-badge" *ngIf="(unreadCount$ | async)! > 0">{{ unreadCount$ | async }}</span>
+      </button>
+
+      <div class="notification-dropdown glass-panel" *ngIf="showNotifications">
+        <div class="notif-header">
+          <h3>Notifications</h3>
+          <button (click)="markAllAsRead()" class="btn-mark-all">Mark all read</button>
+        </div>
+        <div class="notif-list">
+          <div *ngIf="(notifications$ | async)?.length === 0" class="notif-empty">
+            No notifications yet
+          </div>
+          <div *ngFor="let n of (notifications$ | async)" 
+               class="notif-item" 
+               [class.unread]="!n.isRead"
+               (click)="markAsRead(n.id)">
+            <div class="notif-icon">{{ n.type === 'Chat' ? '💬' : n.type === 'Task' ? '📋' : '✨' }}</div>
+            <div class="notif-content">
+              <p class="notif-title">{{ n.title }}</p>
+              <p class="notif-msg">{{ n.message }}</p>
+              <span class="notif-time">{{ n.createdAt | date:'shortTime' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="nav-links">
+    <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">
+      <span class="icon">📊</span> Dashboard
+    </a>
+    <a routerLink="/projects" routerLinkActive="active" class="nav-item">
+      <span class="icon">📁</span> Projects
+    </a>
+
+
+    <a routerLink="/tasks" routerLinkActive="active" class="nav-item">
+      <span class="icon">✅</span> Tasks
+    </a>
+    <a routerLink="/courses" routerLinkActive="active" class="nav-item">
+      <span class="icon">📚</span> Courses
+    </a>
+    <a routerLink="/certificates" routerLinkActive="active" class="nav-item">
+      <span class="icon">🏆</span> Certificates
+    </a>
+    <a *ngIf="userRole === 'Admin'" routerLink="/users" routerLinkActive="active" class="nav-item">
+      <span class="icon">👥</span> Users
+    </a>
+  </nav>
+
+  <div class="user-profile">
+    <div class="user-top">
+      <div class="user-info">
+        <p class="user-name">{{ userName }}</p>
+        <p class="user-role">{{ userRole }}</p>
+      </div>
+      <button (click)="toggleTheme()" class="btn-theme-circle" title="Switch Theme">
+        🌓
+      </button>
+    </div>
+    
+    <button (click)="logout()" class="btn-logout-full">
+      Logout
+    </button>
+  </div>
+</aside>

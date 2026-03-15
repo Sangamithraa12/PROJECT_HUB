@@ -1,0 +1,142 @@
+<div class="dashboard-container">
+  <app-sidebar></app-sidebar>
+
+  <main class="main-content" *ngIf="!isLoading; else loading">
+    <div class="course-details-grid" *ngIf="course">
+      
+      <!-- Quadrant 1: Header -->
+      <header class="content-header">
+        <div class="header-left">
+          <span class="category-tag">{{ course.category }}</span>
+          <h1>{{ course.title }}</h1>
+          <a routerLink="/courses" class="back-link" style="font-size: 0.75rem; color: var(--text-muted); text-decoration: none; margin-top: 0.5rem; display: block; font-weight: 600;">
+            ← Back to Learning Center
+          </a>
+        </div>
+      </header>
+
+      <!-- Quadrant 2: Media -->
+      <div class="video-card animate-fade">
+        <iframe *ngIf="safeVideoUrl" [src]="safeVideoUrl" width="100%" height="100%" frameborder="0" allowfullscreen></iframe>
+        <video *ngIf="!safeVideoUrl && course.videoUrl && !course.videoUrl.includes('youtube.com') && !course.videoUrl.includes('youtu.be')" 
+               width="100%" height="100%" controls [src]="course.videoUrl"></video>
+        <div *ngIf="!safeVideoUrl && !course.videoUrl" style="height:100%; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.4); color:var(--text-muted); font-size: 0.8rem;">
+          <p>Lesson Preview Unavailable</p>
+        </div>
+      </div>
+
+      <!-- Quadrant 3: Content -->
+      <section class="course-details-card animate-slide-up">
+        <div class="card-title">
+          <span>📖</span>
+          <span>Course content</span>
+        </div>
+        <div style="flex: 1; overflow-y: auto; padding-right: 0.5rem;">
+          <div *ngIf="!activeModule">
+            <p class="module-body" style="opacity: 0.8;">{{ course.description }}</p>
+          </div>
+          <div *ngIf="activeModule">
+             <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--text-primary);">{{ activeModule.title }}</div>
+             <div class="module-body" [innerHTML]="activeModule.content! | safeHtml" style="opacity: 0.8;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quadrant 4: Curriculum & Management -->
+      <section class="course-details-card animate-slide-up" style="gap: 1rem;">
+        <!-- Curriculum List -->
+        <div style="flex: 1; display: flex; flex-direction: column; min-height: 0;">
+          <div class="card-title">
+            <span>📚</span>
+            <span>Curriculum</span>
+          </div>
+          <div class="modules-grid" style="flex: 1; overflow-y: auto;">
+            <div class="module-item" *ngFor="let mod of course.modules" 
+                 [class.active]="activeModule?.id === mod.id"
+                 (click)="selectModule(mod)">
+              <div class="mod-status">{{ enrollment?.completedModuleIds?.includes(mod.id) ? '✅' : '▶️' }}</div>
+              <div class="mod-info">
+                <div class="mod-title">{{ mod.title }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enrollment/Statistics -->
+        <div *ngIf="enrollment" style="border-top: 1px solid var(--border); padding-top: 1rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+            <span style="font-weight: 700; font-size: 0.8rem; color: var(--text-muted);">CURRENT PROGRESS</span>
+            <span style="font-weight: 800; font-size: 1rem; color: var(--primary);">{{ enrollment.progressPercentage }}%</span>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn-enroll" *ngIf="!showQuiz" (click)="startQuiz()" style="flex: 1; padding: 0.6rem; font-size: 0.8rem;">
+              {{ enrollment.isCompleted ? 'Quiz Result' : 'Start Exam' }}
+            </button>
+            <a class="btn-details" *ngIf="enrollment.isCompleted" routerLink="/certificates" style="flex: 1; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 0.8rem;">
+              Certificate 📜
+            </a>
+          </div>
+        </div>
+
+        <!-- Enrollment Action (if not enrolled) -->
+        <div *ngIf="!enrollment" style="border-top: 1px solid var(--border); padding-top: 1rem; text-align: center;">
+           <button class="btn-enroll" (click)="enroll()" style="padding: 0.6rem 2rem; font-size: 0.8rem; width: 100%;">Enroll Now</button>
+        </div>
+
+        <!-- Admin Toolkit -->
+        <div *ngIf="isManager()" style="border-top: 1px solid var(--border); padding-top: 1rem; margin-top: auto; display: flex; flex-direction: column; gap: 0.75rem;">
+           <div style="font-weight: 800; font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase;">Admin Professional Toolkit</div>
+           <div style="display: flex; gap: 0.35rem;">
+             <input type="text" #ytUrl placeholder="YT link..." style="background: var(--bg-dark); border: 1px solid var(--border); border-radius: 6px; color: white; padding: 0.35rem; font-size: 0.7rem; flex: 1;">
+             <button (click)="updateYouTubeUrl(ytUrl.value)" class="btn-enroll" style="padding: 0.35rem 0.75rem; font-size: 0.7rem; border-radius: 6px; white-space: nowrap;">Update</button>
+           </div>
+           <div style="display: flex; flex-direction: column; gap: 0.35rem;">
+             <textarea #quizJson placeholder='Set Quiz JSON...' style="background: var(--bg-dark); border: 1px solid var(--border); border-radius: 6px; color: white; padding: 0.35rem; font-size: 0.65rem; width: 100%; min-height: 40px; font-family: monospace;"></textarea>
+             <button (click)="updateQuizData(quizJson.value)" class="btn-enroll" style="padding: 0.35rem; font-size: 0.7rem; border-radius: 6px;">Set Quiz</button>
+           </div>
+        </div>
+      </section>
+
+    </div> <!-- End Grid -->
+  </main>
+
+  <!-- Quiz Overlay Section -->
+  <div class="quiz-overlay animate-fade" *ngIf="showQuiz">
+    <div class="quiz-card" *ngIf="quizQuestions.length > 0; else noQuiz">
+      <div class="quiz-header">
+        <div style="font-weight: 800; font-size: 0.75rem; color: var(--primary);">EXAM MODE</div>
+        <div class="progress-dots">
+          <div *ngFor="let q of quizQuestions; let i = index" class="dot" [class.active]="i === quizStep"></div>
+        </div>
+        <button (click)="showQuiz = false" style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size: 1.2rem;">✕</button>
+      </div>
+
+      <div *ngIf="quizStep < quizQuestions.length">
+        <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem;">Question {{ quizStep + 1 }} of {{ quizQuestions.length }}</div>
+        <div class="question-text">{{ quizQuestions[quizStep].question }}</div>
+        <div class="options-grid">
+          <button *ngFor="let opt of quizQuestions[quizStep].options" (click)="answerQuiz(opt.isCorrect)" class="option-btn">
+            {{ opt.text }}
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <ng-template #noQuiz>
+      <div class="quiz-card" style="text-align: center;">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">📝</div>
+        <h3>No Quiz Data</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Contact a manager to set the exam.</p>
+        <button (click)="showQuiz = false" class="btn-enroll" style="padding: 0.75rem 2rem;">Close</button>
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- Global Loading Template -->
+  <ng-template #loading>
+    <div class="loading-full animate-fade" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh;">
+      <div class="spinner"></div>
+      <p style="margin-top: 1rem; color: var(--text-muted);">Loading course details...</p>
+    </div>
+  </ng-template>
+</div>

@@ -1,0 +1,260 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|c:\\users\\elcot\\source\\repos\\projecthubapi\\projecthubapi\\controllers\\coursecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|solutionrelative:projecthubapi\\controllers\\coursecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|c:\\users\\elcot\\source\\repos\\projecthubapi\\projecthubapi\\controllers\\notificationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|solutionrelative:projecthubapi\\controllers\\notificationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|c:\\users\\elcot\\source\\repos\\projecthubapi\\projecthubapi\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|solutionrelative:projecthubapi\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|c:\\users\\elcot\\source\\repos\\projecthubapi\\projecthubapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|solutionrelative:projecthubapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|c:\\users\\elcot\\source\\repos\\projecthubapi\\projecthubapi\\models\\notification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|solutionrelative:projecthubapi\\models\\notification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|c:\\users\\elcot\\source\\repos\\projecthubapi\\projecthubapi\\models\\enrollment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|solutionrelative:projecthubapi\\models\\enrollment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|c:\\users\\elcot\\source\\repos\\projecthubapi\\projecthubapi\\models\\coursemodule.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|solutionrelative:projecthubapi\\models\\coursemodule.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|c:\\users\\elcot\\source\\repos\\projecthubapi\\projecthubapi\\models\\course.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|solutionrelative:projecthubapi\\models\\course.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|c:\\users\\elcot\\source\\repos\\projecthubapi\\projecthubapi\\dtos\\coursedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|solutionrelative:projecthubapi\\dtos\\coursedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|c:\\users\\elcot\\source\\repos\\projecthubapi\\projecthubapi\\dtos\\assigncoursedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|solutionrelative:projecthubapi\\dtos\\assigncoursedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|c:\\users\\elcot\\source\\repos\\projecthubapi\\projecthubapi\\data\\dbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|solutionrelative:projecthubapi\\data\\dbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|c:\\users\\elcot\\source\\repos\\projecthubapi\\projecthubapi\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|solutionrelative:projecthubapi\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|c:\\users\\elcot\\source\\repos\\projecthubapi\\projecthubapi\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|solutionrelative:projecthubapi\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|c:\\users\\elcot\\source\\repos\\projecthubapi\\projecthubapi\\services\\projectservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F87B688F-9FEC-1065-ADC3-EBAA92398BC9}|ProjectHubAPI\\ProjectHubAPI.csproj|solutionrelative:projecthubapi\\services\\projectservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "NotificationController.cs",
+              "DocumentMoniker": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\Controllers\\NotificationController.cs",
+              "RelativeDocumentMoniker": "ProjectHubAPI\\Controllers\\NotificationController.cs",
+              "ToolTip": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\Controllers\\NotificationController.cs",
+              "RelativeToolTip": "ProjectHubAPI\\Controllers\\NotificationController.cs",
+              "ViewState": "AgIAAD0AAAAAAAAAAAAQwB8AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-15T13:21:40.291Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\Program.cs",
+              "RelativeDocumentMoniker": "ProjectHubAPI\\Program.cs",
+              "ToolTip": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\Program.cs",
+              "RelativeToolTip": "ProjectHubAPI\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAOB/wKcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-15T17:44:32.479Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CourseController.cs",
+              "DocumentMoniker": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\Controllers\\CourseController.cs",
+              "RelativeDocumentMoniker": "ProjectHubAPI\\Controllers\\CourseController.cs",
+              "ToolTip": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\Controllers\\CourseController.cs",
+              "RelativeToolTip": "ProjectHubAPI\\Controllers\\CourseController.cs",
+              "ViewState": "AgIAAOwAAAAAAAAAAAAqwPMAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-15T17:10:28.168Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "ProjectHubAPI\\Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "ProjectHubAPI\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-15T17:10:10.136Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Course.cs",
+              "DocumentMoniker": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\Models\\Course.cs",
+              "RelativeDocumentMoniker": "ProjectHubAPI\\Models\\Course.cs",
+              "ToolTip": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\Models\\Course.cs",
+              "RelativeToolTip": "ProjectHubAPI\\Models\\Course.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAA9wBYAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-15T17:13:55.623Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "CourseDto.cs",
+              "DocumentMoniker": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\DTOs\\CourseDto.cs",
+              "RelativeDocumentMoniker": "ProjectHubAPI\\DTOs\\CourseDto.cs",
+              "ToolTip": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\DTOs\\CourseDto.cs",
+              "RelativeToolTip": "ProjectHubAPI\\DTOs\\CourseDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-15T17:12:57.794Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Notification.cs",
+              "DocumentMoniker": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\Models\\Notification.cs",
+              "RelativeDocumentMoniker": "ProjectHubAPI\\Models\\Notification.cs",
+              "ToolTip": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\Models\\Notification.cs",
+              "RelativeToolTip": "ProjectHubAPI\\Models\\Notification.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAxwBgAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-15T17:14:41.818Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AssignCourseDto.cs",
+              "DocumentMoniker": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\DTOs\\AssignCourseDto.cs",
+              "RelativeDocumentMoniker": "ProjectHubAPI\\DTOs\\AssignCourseDto.cs",
+              "ToolTip": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\DTOs\\AssignCourseDto.cs",
+              "RelativeToolTip": "ProjectHubAPI\\DTOs\\AssignCourseDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-15T17:12:56.239Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "CourseModule.cs",
+              "DocumentMoniker": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\Models\\CourseModule.cs",
+              "RelativeDocumentMoniker": "ProjectHubAPI\\Models\\CourseModule.cs",
+              "ToolTip": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\Models\\CourseModule.cs",
+              "RelativeToolTip": "ProjectHubAPI\\Models\\CourseModule.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-15T17:14:17.099Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Enrollment.cs",
+              "DocumentMoniker": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\Models\\Enrollment.cs",
+              "RelativeDocumentMoniker": "ProjectHubAPI\\Models\\Enrollment.cs",
+              "ToolTip": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\Models\\Enrollment.cs",
+              "RelativeToolTip": "ProjectHubAPI\\Models\\Enrollment.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-15T17:14:30.912Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "DbInitializer.cs",
+              "DocumentMoniker": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\Data\\DbInitializer.cs",
+              "RelativeDocumentMoniker": "ProjectHubAPI\\Data\\DbInitializer.cs",
+              "ToolTip": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\Data\\DbInitializer.cs",
+              "RelativeToolTip": "ProjectHubAPI\\Data\\DbInitializer.cs",
+              "ViewState": "AgIAAHkAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-15T17:12:37.199Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\Data\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "ProjectHubAPI\\Data\\AppDbContext.cs",
+              "ToolTip": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\Data\\AppDbContext.cs",
+              "RelativeToolTip": "ProjectHubAPI\\Data\\AppDbContext.cs",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAUwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-15T17:12:25.246Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "UserController.cs",
+              "DocumentMoniker": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\Controllers\\UserController.cs",
+              "RelativeDocumentMoniker": "ProjectHubAPI\\Controllers\\UserController.cs",
+              "ToolTip": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\Controllers\\UserController.cs",
+              "RelativeToolTip": "ProjectHubAPI\\Controllers\\UserController.cs",
+              "ViewState": "AgIAAFoAAAAAAAAAAAAAAGMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-15T17:11:56.649Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "ProjectService.cs",
+              "DocumentMoniker": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\Services\\ProjectService.cs",
+              "RelativeDocumentMoniker": "ProjectHubAPI\\Services\\ProjectService.cs",
+              "ToolTip": "C:\\Users\\ELCOT\\source\\repos\\ProjectHubAPI\\ProjectHubAPI\\Services\\ProjectService.cs",
+              "RelativeToolTip": "ProjectHubAPI\\Services\\ProjectService.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAmwCAAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-15T05:31:58.326Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+<div class="project-detail-container">
+  <app-sidebar></app-sidebar>
+
+  <main class="main-content" *ngIf="!isLoading; else loading">
+    <header class="content-header">
+      <div class="header-breadcrumb">
+        <a routerLink="/projects" class="back-link">← All Projects</a>
+      </div>
+      <div class="header-main">
+        <h1>{{ project?.name }}</h1>
+        <div class="project-meta">
+          <span class="status-badge-header badge progress" *ngIf="project?.status">
+            {{ project?.status }}
+          </span>
+          <span class="due-date" *ngIf="project?.dueDate">
+            <span class="icon">📅</span>
+            Due: {{ project?.dueDate | date:'mediumDate' }}
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <div class="project-linear-layout">
+
+      <section class="description-section glass-card animate-fade">
+        <h3><span class="title-icon">📝</span> Project Overview</h3>
+        <p class="project-description">{{ project?.description || 'No description provided for this project.' }}</p>
+      </section>
+
+
+      <section class="files-section glass-card animate-fade">
+        <div class="section-header">
+          <h3><span class="title-icon">📂</span> Project Resources</h3>
+          <div class="upload-actions" *ngIf="userRole === 'Employee' || userRole === 'Admin' || userRole === 'Manager'">
+              <label class="btn-outline-sm icon-btn">
+                  <span class="btn-icon">📄</span>
+                  <span>Upload File</span>
+                  <input type="file" (change)="onFileSelected($event)" hidden>
+              </label>
+              <label class="btn-outline-sm icon-btn">
+                  <span class="btn-icon">📁</span>
+                  <span>Upload Folder</span>
+                  <input type="file" (change)="onFolderSelected($event)" webkitdirectory directory multiple hidden>
+              </label>
+          </div>
+        </div>
+
+        <div *ngIf="isUploading" class="upload-status animate-pulse">
+          <div class="spinner-sm"></div>
+          <span>Processing and securing your resources...</span>
+        </div>
+
+        <div class="resource-list" *ngIf="project?.filesUrl">
+          <div class="resource-item glass-card-inset">
+            <div class="resource-icon">{{ isFolder(project?.filesUrl) ? '📁' : '📄' }}</div>
+            <div class="resource-info">
+              <h4>{{ getFileName(project?.filesUrl) }}</h4>
+              <p>{{ isFolder(project?.filesUrl) ? 'Shared Directory' : 'Project Document' }} • {{ isFolder(project?.filesUrl) ? 'Multiple Items' : 'Single Item' }}</p>
+            </div>
+            <a [href]="'http://localhost:10000' + project?.filesUrl" target="_blank" class="download-link">
+              <span class="btn-icon">⬇️</span> Download
+            </a>
+          </div>
+        </div>
+
+        <div class="empty-resources-v2" *ngIf="!project?.filesUrl && !isUploading">
+          <div class="empty-illustration">📁</div>
+          <h4>No resources yet</h4>
+          <p>Upload files or folders to get started with this project.</p>
+        </div>
+      </section>
+
+
+      <section class="tasks-section glass-card animate-fade" *ngIf="project?.tasks?.length">
+        <div class="section-header">
+          <div class="title-group">
+            <h3><span class="title-icon">✅</span> Task Proofs</h3>
+            <p class="section-subtitle">Submissions from team members</p>
+          </div>
+        </div>
+
+        <div class="resource-list">
+          <ng-container *ngFor="let task of project?.tasks">
+            <div class="resource-item glass-card-inset" *ngIf="task.proofUrl">
+              <div class="resource-icon proof">{{ isFolder(task.proofUrl) ? '📁' : '📄' }}</div>
+              <div class="resource-info">
+                <h4>{{ task.title }}</h4>
+                <p>Authenticated by <strong>{{ task.assignedToName || 'Team Member' }}</strong></p>
+              </div>
+              <a [href]="'http://localhost:10000' + task.proofUrl" target="_blank" class="view-link">
+                View Submission
+              </a>
+            </div>
+          </ng-container>
+        </div>
+
+        <div class="empty-resources-v2 small" *ngIf="!hasTaskProofs()">
+          <p>Waiting for task submissions from the team.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <ng-template #loading>
+    <div class="loading-full animate-fade">
+      <div class="spinner" *ngIf="!errorMessage"></div>
+      <p *ngIf="!errorMessage">Loading project details...</p>
+      <div class="error-state" *ngIf="errorMessage">
+          <div class="error-icon">⚠️</div>
+          <p class="error-msg">{{ errorMessage }}</p>
+          <button class="btn-primary" (click)="loadProjectDetails()">Retry</button>
+      </div>
+    </div>
+  </ng-template>
+</div>

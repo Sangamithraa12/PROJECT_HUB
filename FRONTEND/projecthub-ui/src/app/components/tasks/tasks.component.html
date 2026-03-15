@@ -1,0 +1,300 @@
+<div class="dashboard-container">
+  
+  <app-sidebar></app-sidebar>
+
+  <main class="main-content">
+    <header class="content-header">
+      <div class="header-left">
+        <h1>Tasks</h1>
+        <p class="date">
+          Track and update assigned activities
+          <span *ngIf="filterStatus" class="filter-badge">
+            • Filter: {{ filterStatus }}
+            <a [routerLink]="['/tasks']" [queryParams]="{}" class="clear-filter">✕</a>
+          </span>
+        </p>
+      </div>
+      <button *ngIf="userRole === 'Manager' || userRole === 'Admin'" (click)="openCreateModal()" class="btn-primary-sm">
+        + Create Task
+      </button>
+    </header>
+
+    <div class="tasks-list animate-fade">
+      <div *ngFor="let task of tasks" class="task-card">
+        <div class="task-main-info">
+          <div class="task-status-indicator">
+            <span class="status-dot" [class]="task.status.toLowerCase() || 'pending'"></span>
+          </div>
+          
+          <div class="task-body">
+            <div class="task-header">
+              <div class="title-area">
+                <h3>{{ task.title }}</h3>
+                <span class="project-chip">
+                  <span class="chip-icon">📂</span>
+                  {{ task.projectName }}
+                </span>
+              </div>
+
+              <div class="task-meta">
+                <div class="task-actions" *ngIf="userRole === 'Manager' || userRole === 'Admin'">
+                  <button (click)="openEditModal(task)" class="btn-task-action edit" title="Edit Task">✎</button>
+                  <button (click)="deleteTask(task.id)" class="btn-task-action delete" title="Delete Task">🗑️</button>
+                </div>
+                <span class="assignee-tag">
+                  <span class="tag-label">Assigned to</span>
+                  <span class="tag-value">{{ task.assignedToName || 'Unassigned' }}</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="task-proof-area" *ngIf="task.proofUrl">
+              <a [href]="task.proofUrl" target="_blank" class="proof-link">
+                <span class="link-icon">🔗</span> View Proof of Completion
+              </a>
+            </div>
+
+            <div class="task-controls">
+              <div class="status-pill-container">
+                <select [value]="task.status" 
+                        (change)="updateStatus(task.id, $event)" 
+                        class="status-pill-select"
+                        [class.pending]="task.status === 'Pending'"
+                        [class.in-progress]="task.status === 'In Progress'"
+                        [class.completed]="task.status === 'Completed'"
+                        [disabled]="userRole === 'Employee' && task.assignedTo !== currentUserId">
+                  <option value="Pending">Pending</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+
+              <div class="task-action-buttons">
+                <button *ngIf="task.assignedTo === currentUserId" 
+                        (click)="openProofModal(task.id)" 
+                        class="btn-proof-sm" 
+                        [title]="task.proofUrl ? 'Update Proof' : 'Submit Proof'">
+                  {{ task.proofUrl ? '📝 Proof' : '📤 Submit' }}
+                </button>
+                
+                <button (click)="openChat(task)" class="btn-chat-trigger" title="Open Discussion">
+                  💬 <span>Discussion</span>
+                  <span class="comment-count" *ngIf="task.comments && task.comments.length > 0">{{ task.comments.length }}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+      </div>
+    </div>
+
+    
+    <div *ngIf="showCreateModal" class="modal-overlay">
+      <div class="modal-content glass-card">
+        <h2>Create New Task</h2>
+        <form (ngSubmit)="createTask()">
+          <div class="input-group">
+            <label>Task Title</label>
+            <input type="text" [(ngModel)]="newTask.title" name="title" required placeholder="e.g., API Integration">
+          </div>
+          <div class="input-group">
+            <label>Project</label>
+            <select [(ngModel)]="newTask.projectId" name="projectId" required>
+              <option *ngFor="let p of projects" [value]="p.id">{{ p.name }}</option>
+            </select>
+          </div>
+          <div class="input-group">
+
+            <label>Assign To</label>
+            <select [(ngModel)]="newTask.assignedTo" name="assignedTo">
+              <option [value]="null" disabled selected>
+                <ng-container *ngIf="isLoadingUsers">Loading members...</ng-container>
+                <ng-container *ngIf="!isLoadingUsers">{{ users.length > 0 ? 'Select an employee...' : 'No employees found' }}</ng-container>
+              </option>
+              <option *ngFor="let u of users" [value]="u.id">
+                {{ u.name }} ({{ u.roleName }})
+              </option>
+              <option *ngIf="userLoadError" disabled class="error-option">{{ userLoadError }}</option>
+            </select>
+          </div>
+          <div class="modal-actions">
+            <button type="button" (click)="showCreateModal = false" class="btn-secondary" [disabled]="isCreatingTask">Cancel</button>
+            <button type="submit" class="btn-primary" [disabled]="isCreatingTask">
+              {{ isCreatingTask ? 'Creating...' : 'Create Task' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    
+    <div *ngIf="showEditModal" class="modal-overlay">
+      <div class="modal-content glass-card">
+        <h2>Edit Task</h2>
+        <form (ngSubmit)="updateTask()">
+          <div class="input-group">
+            <label>Task Title</label>
+            <input type="text" [(ngModel)]="editingTask.title" name="title" required placeholder="e.g., API Integration">
+          </div>
+          <div class="input-group">
+            <label>Project</label>
+
+            <select [(ngModel)]="editingTask.projectId" name="projectId" required>
+              <option *ngFor="let p of projects" [value]="p.id">{{ p.name }}</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Assign To</label>
+
+            <select [(ngModel)]="editingTask.assignedTo" name="assignedTo">
+              <option [value]="null">Unassigned</option>
+              <option *ngFor="let u of users" [value]="u.id">
+                {{ u.name }} ({{ u.roleName }})
+              </option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Status</label>
+            <select [(ngModel)]="editingTask.status" name="status" required
+                    [class.pending]="editingTask.status === 'Pending'"
+                    [class.in-progress]="editingTask.status === 'In Progress'"
+                    [class.completed]="editingTask.status === 'Completed'"
+                    class="status-pill-select">
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+          <div class="modal-actions">
+            <button type="button" (click)="showEditModal = false" class="btn-secondary" [disabled]="isUpdatingTask">Cancel</button>
+            <button type="submit" class="btn-primary" [disabled]="isUpdatingTask">
+              {{ isUpdatingTask ? 'Updating...' : 'Update Task' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+
+    <div *ngIf="showProofModal" class="modal-overlay">
+      <div class="modal-content glass-card proof-modal">
+        <h2>Submit Proof of Completion</h2>
+        <p class="modal-subtitle">Add a link to the finished file, document, or repository.</p>
+        
+        <div class="input-group">
+          <label>URL / Link</label>
+          <input type="url" [(ngModel)]="proofUrlInput" name="proofUrl" 
+                 [disabled]="selectedFile !== null || selectedFolder !== null"
+                 placeholder="https://github.com/... or https://docs.google.com/..."
+                 class="proof-input">
+        </div>
+
+        <div class="modal-divider">
+          <span>OR</span>
+        </div>
+
+        <div class="upload-options">
+          <div class="input-group file-option">
+            <label>Upload File</label>
+            <div class="file-upload-wrapper">
+              <input type="file" (change)="onFileSelected($event)" id="taskFile" class="hidden-file-input">
+              <label for="taskFile" class="file-upload-label" [class.active]="selectedFile">
+                <span class="upload-icon">{{ selectedFile ? '📄' : '📁' }}</span>
+                <span class="upload-text">{{ selectedFile ? selectedFile.name : 'Single File...' }}</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="input-group folder-option">
+            <label>Upload Folder</label>
+            <div class="file-upload-wrapper">
+              <input type="file" (change)="onFolderSelected($event)" id="taskFolder" class="hidden-file-input" webkitdirectory directory multiple>
+              <label for="taskFolder" class="file-upload-label" [class.active]="selectedFolder">
+                <span class="upload-icon">{{ selectedFolder ? '🗂️' : '📂' }}</span>
+                <span class="upload-text">{{ selectedFolder ? selectedFolder.length + ' files selected' : 'Entire Folder...' }}</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="selectedFile || selectedFolder" class="selection-clear">
+          <button (click)="selectedFile = null; selectedFolder = null; proofUrlInput = ''" class="btn-clear-selection" [disabled]="isSubmittingProof">
+            ✕ Clear Selection
+          </button>
+        </div>
+
+
+        <div *ngIf="selectedFolder && selectedFolder.length > 500" class="upload-warning">
+          <span class="warning-icon">⚠️</span>
+          <div class="warning-content">
+            <strong>Large Folder Detected!</strong>
+            <p>Uploading {{ selectedFolder.length }} files individually can be very slow. We recommend **zipping** the folder first for much faster results.</p>
+          </div>
+        </div>
+
+
+        <div *ngIf="isSubmittingProof && (selectedFile || selectedFolder)" class="progress-container">
+          <div class="progress-bar-wrapper">
+            <div class="progress-bar-fill" [style.width.%]="uploadProgress"></div>
+          </div>
+          <span class="progress-text">{{ uploadProgress }}% Uploaded...</span>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" (click)='closeProofModal()' class="btn-secondary" [disabled]="isSubmittingProof">Cancel</button>
+          <button type="button" (click)="submitProof()" class="btn-primary" [disabled]="isSubmittingProof || (!proofUrlInput && !selectedFile && !selectedFolder)">
+            {{ isSubmittingProof ? 'Submitting...' : 'Confirm Submission' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-drawer-overlay" [class.active]="showChatDrawer" (click)="closeChat()"></div>
+    <div class="chat-drawer" [class.active]="showChatDrawer">
+      <div class="chat-drawer-content glass-card" (click)="$event.stopPropagation()">
+        <header class="chat-header">
+          <div class="chat-title-info">
+            <span class="chat-task-tag">TASK DISCUSSION</span>
+            <h2>{{ activeChatTask?.title }}</h2>
+          </div>
+          <button class="btn-close-chat" (click)="closeChat()">✕</button>
+        </header>
+
+        <div class="chat-messages-container" #chatScroll>
+          <div *ngIf="!activeChatTask?.comments?.length" class="empty-chat">
+            <div class="empty-chat-icon">💬</div>
+            <p>No messages yet.<br>Start the conversation!</p>
+          </div>
+
+          <div *ngFor="let comment of activeChatTask?.comments?.slice()?.reverse()" 
+               class="message-wrapper" 
+               [class.own-message]="comment.userId == currentUserId">
+            <div class="message-bubble glass-card">
+              <div class="message-header">
+                <span class="sender-name">{{ comment.userName }}</span>
+                <span class="message-time">{{ comment.createdAt | date:'shortTime' }}</span>
+              </div>
+              <div class="message-content">
+                <p>{{ comment.content }}</p>
+              </div>
+              <div class="message-actions" *ngIf="comment.userId == currentUserId">
+                <button (click)="deleteComment(comment.id)" class="btn-msg-delete">✕</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="chat-input-area">
+          <textarea [(ngModel)]="chatCommentInput" 
+                    placeholder="Type your message..." 
+                    (keyup.enter)="addChatComment()"
+                    class="chat-textarea"></textarea>
+          <button class="btn-send-chat" (click)="addChatComment()" [disabled]="!chatCommentInput.trim()">
+            <span>Send</span> ↗
+          </button>
+        </footer>
+      </div>
+    </div>
+  </main>
+</div>
